@@ -57,15 +57,16 @@ const config = defineConfig({
 						}
 					}
 				]
+			},
+			{
+				test: /\.css$/,
+				type: 'css/auto'
 			}
 		]
 	},
 	plugins: [
 		new rspack.ProgressPlugin({})
 	],
-	experiments: {
-		css: true
-	},
 	resolve: {
 		extensions: [".js", ".jsx", ".json", ".ts", ".tsx", ".wasm"],
 		alias: {
@@ -99,8 +100,14 @@ export default (env, argv) => {
 		plugins.push(new rspack.HtmlRspackPlugin({
 			template: "./index.html"
 		}))
+		EsSwcConfig.experimental ??= {}
+		EsSwcConfig.experimental.plugins = [['@swc/plugin-prefresh', {}]]
+		TsSwcConfig.experimental ??= {}
+		TsSwcConfig.experimental.plugins = [['@swc/plugin-prefresh', {}]]
 		plugins.push(new PreactRefreshPlugin({
-			include: /^\.[/\\].*\.([jt]sx?)$/
+			include: /^\.[/\\].*\.([jt]sx?)$/,
+			// The default somehow breaks resolution of `jsx-dev-runtime`
+			preactPath: 'preact'
 		}))
 	}
 

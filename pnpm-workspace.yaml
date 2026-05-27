@@ -3,5 +3,5 @@ packages:
 
 # Define a catalog of version ranges.
 catalog:
-  '@rspack/cli': 0.7.5
-  '@rspack/core': 0.7.5
+  '@rspack/cli': "~2.0.4"
+  '@rspack/core': "~2.0.4"

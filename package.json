@@ -1,9 +1,9 @@
 {
 	"devDependencies": {
-		"@types/node": "ts5.3",
-		"@types/webpack": "ts5.3",
-		"@types/webpack-env": "ts5.3",
-		"typescript": "~5.3.3"
+		"@types/node": "ts6.0",
+		"@types/webpack": "ts6.0",
+		"@types/webpack-env": "ts6.0",
+		"typescript": "~6.0.3"
 	},
 	"pnpm": {
 		"patchedDependencies": {

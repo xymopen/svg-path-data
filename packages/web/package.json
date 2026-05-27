@@ -8,18 +8,20 @@
 		"build": "rspack build --mode=production --node-env=production"
 	},
 	"engines": {
-		"node": ">=20.11.0"
+		"node": ">=22.0.0"
 	},
 	"dependencies": {
 		"parser-combinators": "workspace:",
-		"preact": "^10.22.1",
+		"preact": "^10.29.1",
 		"svg-path-data": "workspace:"
 	},
 	"devDependencies": {
-		"@prefresh/core": "^1.5.1",
-		"@prefresh/utils": "^1.2.0",
+		"@prefresh/core": "^1.5.10",
+		"@prefresh/utils": "^1.2.1",
 		"@rspack/cli": "catalog:",
 		"@rspack/core": "catalog:",
-		"@rspack/plugin-preact-refresh": "0.7.5"
+		"@rspack/dev-server": "^2.0.1",
+		"@rspack/plugin-preact-refresh": "^1.1.5",
+		"@swc/plugin-prefresh": "^12.9.0"
 	}
 }
