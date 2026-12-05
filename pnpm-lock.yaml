@@ -13,18 +13,13 @@ catalogs:
       specifier: ~2.0.4
       version: 2.0.4
 
-patchedDependencies:
-  '@rspack/plugin-preact-refresh':
-    hash: 2e9197be889456961bdac62be9222abb0a7b7f0d7a446479ddd203ee278b7629
-    path: patches/@rspack__plugin-preact-refresh.patch
-
 importers:
 
   .:
     devDependencies:
       '@types/node':
         specifier: ts6.0
-        version: 25.9.1
+        version: 26.6.11
       '@types/webpack':
         specifier: ts6.0
         version: 5.28.5
@@ -86,7 +81,7 @@ importers:
         version: 2.0.1(@rspack/core@2.0.4)
       '@rspack/plugin-preact-refresh':
         specifier: ^1.1.5
-        version: 1.1.5(patch_hash=2e9197be889456961bdac62be9222abb0a7b7f0d7a446479ddd203ee278b7629)(@prefresh/core@1.5.10(preact@10.29.2))(@prefresh/utils@1.2.1)
+        version: 1.1.5(@prefresh/core@1.5.10(preact@10.29.2))(@prefresh/utils@1.2.1)
       '@swc/plugin-prefresh':
         specifier: ^12.9.0
         version: 12.11.0
@@ -261,8 +256,8 @@ packages:
   '@types/json-schema@7.0.15':
     resolution: {integrity: sha512-5+fP8P8MFNC+AyZCDxrB2pkZFPGzqQWUzpSeuuVLvm8VMcorNYavBqoFcxK8bQz4Qsbn4oUEEem4wDLfcysGHA==}
 
-  '@types/node@25.9.1':
-    resolution: {integrity: sha512-xfrlY7UD5rMJk3ZVJP8BNzS28J36YJg+xp+LPXV1TdWxr8uMH5A860QNxYDGQe/ylDSgjxE52Q9VnO7p75tJxg==}
+  '@types/node@26.6.11':
+    resolution: {integrity: sha512-uUyQ2XLEz+EXh34lmS3GhKrkqn/8FU7KUiKRpk347At2bmnMVWss45yz8b4FG/tUtmV1tV/+TVkITItPROyeeQ==}
 
   '@types/webpack-env@1.18.8':
     resolution: {integrity: sha512-G9eAoJRMLjcvN4I08wB5I7YofOb/kaJNd5uoCMX+LbKXTPCF+ZIHuqTnFaK9Jz1rgs035f9JUPUhNFtqgucy/A==}
@@ -328,6 +323,11 @@ packages:
 
   acorn@8.12.1:
     resolution: {integrity: sha512-tcpGyI9zbizT9JbV6oYE477V6mTlXvvi0T0G3SNIYE2apm/G5huBa1+K89VGeovbg+jycCrfhl3ADxErOuO6Jg==}
+    engines: {node: '>=0.4.0'}
+    hasBin: true
+
+  acorn@8.19.0:
+    resolution: {integrity: sha512-oJlA3XiRm7Cyk6qFD2Jn8ak9B7jSy0qy00ADO3+8dpT0LSjFihQYv4C02LFCSYJV3Q37xYwwRy5m+IpIiUzqWw==}
     engines: {node: '>=0.4.0'}
     hasBin: true
 
@@ -492,8 +492,8 @@ packages:
       uglify-js:
         optional: true
 
-  terser@5.31.5:
-    resolution: {integrity: sha512-YPmas0L0rE1UyLL/llTWA0SiDOqIcAQYLeUj7cJYzXHlRTAnMSg9pPe4VJ5PlKvTrPQsdVFuiRiwyeNlYgwh2Q==}
+  terser@5.51.4:
+    resolution: {integrity: sha512-VPi1CkDvCWLGUVIToctNBG+NdHbSXwOPjHJnQ3pdB0XknaldnI76wSkAFOGxV2ZdkzOP5d6gpQ5c58XvDghRvw==}
     engines: {node: '>=10'}
     hasBin: true
 
@@ -505,8 +505,8 @@ packages:
     engines: {node: '>=14.17'}
     hasBin: true
 
-  undici-types@7.24.6:
-    resolution: {integrity: sha512-WRNW+sJgj5OBN4/0JpHFqtqzhpbnV0GuB+OozA9gCL7a993SmU+1JBZCzLNxYsbMfIeDL+lTsphD5jN5N+n0zg==}
+  undici-types@8.9.0:
+    resolution: {integrity: sha512-KTDyRTYX8sWmKXAikPHHSyc63CRPETMctyjKFupcC6OBLXT3xsN0e9aF7m+mIXutFWpUXuedtowG7iLOzp0kQg==}
 
   update-browserslist-db@1.1.0:
     resolution: {integrity: sha512-EdRAaAyk2cUE1wOf2DkEhzxqOQvFOoRJFNS6NeyJ01Gp2beMRpBAINjM2iDXE3KCuKhwnvHIQCJm6ThL2Z+HzQ==}
@@ -654,7 +654,7 @@ snapshots:
       '@rspack/core': 2.0.4
       '@rspack/dev-middleware': 2.0.1(@rspack/core@2.0.4)
 
-  '@rspack/plugin-preact-refresh@1.1.5(patch_hash=2e9197be889456961bdac62be9222abb0a7b7f0d7a446479ddd203ee278b7629)(@prefresh/core@1.5.10(preact@10.29.2))(@prefresh/utils@1.2.1)':
+  '@rspack/plugin-preact-refresh@1.1.5(@prefresh/core@1.5.10(preact@10.29.2))(@prefresh/utils@1.2.1)':
     dependencies:
       '@prefresh/core': 1.5.10(preact@10.29.2)
       '@prefresh/utils': 1.2.1
@@ -684,15 +684,15 @@ snapshots:
 
   '@types/json-schema@7.0.15': {}
 
-  '@types/node@25.9.1':
+  '@types/node@26.6.11':
     dependencies:
-      undici-types: 7.24.6
+      undici-types: 8.9.0
 
   '@types/webpack-env@1.18.8': {}
 
   '@types/webpack@5.28.5':
     dependencies:
-      '@types/node': 25.9.1
+      '@types/node': 26.6.11
       tapable: 2.2.1
       webpack: 5.93.0
     transitivePeerDependencies:
@@ -787,6 +787,8 @@ snapshots:
 
   acorn@8.12.1: {}
 
+  acorn@8.19.0: {}
+
   ajv-keywords@3.5.2(ajv@6.12.6):
     dependencies:
       ajv: 6.12.6
@@ -851,7 +853,7 @@ snapshots:
 
   jest-worker@27.5.1:
     dependencies:
-      '@types/node': 25.9.1
+      '@types/node': 26.6.11
       merge-stream: 2.0.0
       supports-color: 8.1.1
 
@@ -914,13 +916,13 @@ snapshots:
       jest-worker: 27.5.1
       schema-utils: 3.3.0
       serialize-javascript: 6.0.2
-      terser: 5.31.5
+      terser: 5.51.4
       webpack: 5.93.0
 
-  terser@5.31.5:
+  terser@5.51.4:
     dependencies:
       '@jridgewell/source-map': 0.3.6
-      acorn: 8.12.1
+      acorn: 8.19.0
       commander: 2.20.3
       source-map-support: 0.5.21
 
@@ -929,7 +931,7 @@ snapshots:
 
   typescript@6.0.3: {}
 
-  undici-types@7.24.6: {}
+  undici-types@8.9.0: {}
 
   update-browserslist-db@1.1.0(browserslist@4.23.3):
     dependencies:
